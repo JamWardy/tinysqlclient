@@ -60,8 +60,10 @@ a time.
 A transaction is `with conn.transaction():`, as in psycopg 3. It sends
 `BEGIN`, then `COMMIT` if the block finishes, or `ROLLBACK` if it
 raises. The `'Z'` after each query says whether the server still has a
-transaction open, and `ROLLBACK` is sent only if it has, since one
-rolled back for being idle too long is already gone.
+transaction open, `'T'`, or open but failed, `'E'`, which `COMMIT` or
+`ROLLBACK` then rolls back, as in Postgres. `ROLLBACK` is sent only if
+one is open, since one rolled back for being idle too long is already
+gone.
 
 ## Errors
 

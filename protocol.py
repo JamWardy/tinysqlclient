@@ -112,5 +112,5 @@ def decode_error(body):
 
 
 def decode_ready(body):
-    """Whether the server has a transaction open."""
-    return Reader(body).take(1) == b"T"
+    """Whether the server has a transaction open, failed ('E') or not."""
+    return Reader(body).take(1) in (b"T", b"E")
